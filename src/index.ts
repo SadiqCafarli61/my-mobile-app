@@ -15,7 +15,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
     origin: "*",
-    methods: ["GET", "POST"]
+    methods: ["GET", "POST,", "PUT",'DELETE']
   }
 });
 
@@ -23,13 +23,21 @@ app.use(cors());
 app.use(express.json());
 app.use("/api", UserRouter);
 
-mongoose.connect("mongodb://127.0.0.1:27017/app")
-  .then(() => console.log("MongoDB connected"));
+const CONNECTDB = async () => {
+  try {
+      if (!process.env.HOST) throw new Error("MongoDB HOST variable missing");
+    await mongoose.connect(process.env.HOST)
+    console.log(`Connected to ${process.env.HOST}`)
+  } catch (error) {
+    console.log(error)
+  }
+}
+CONNECTDB()
 
 // Mesaj interfeysi
 interface MessageData {
   senderId: string;
-  receiverId: string;
+  receiverId: string; 
   text: string;
 }
 
@@ -84,5 +92,5 @@ io.on("connection", (socket) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`Server running on ${PORT}`));
+const PORT = process.env.PORT
+server.listen(PORT, () => console.log(`Server running on PORT ${PORT}`));

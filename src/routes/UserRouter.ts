@@ -228,7 +228,7 @@ router.get("/messages/:chatWithId", verifyToken, async (req: AuthRequest, res: R
     res.status(500).json({ message: "Ошибка сервера" });
   }
 });
-
+ 
 // Backend endpoint
 router.put("/api/messages/read/:receiverId/:senderId", async (req, res) => {
   const { receiverId, senderId } = req.params;
